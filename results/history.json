@@ -1,0 +1,47 @@
+[
+  {
+    "version_id": "snapshot:app:accounts:101",
+    "account_id": 101,
+    "owner_name": "Анна",
+    "status": "active",
+    "valid_from": "2026-11-28 11:08:53.028913+00:00",
+    "valid_to": "2026-11-28 11:08:59.127307+00:00",
+    "is_current": false
+  },
+  {
+    "version_id": "cdc:app:748:26581808:1",
+    "account_id": 101,
+    "owner_name": "Дмитрий",
+    "status": "active",
+    "valid_from": "2026-11-28 11:08:59.127307+00:00",
+    "valid_to": "2026-11-28 11:09:02.126037+00:00",
+    "is_current": false
+  },
+  {
+    "version_id": "cdc:app:749:26582240:1",
+    "account_id": 101,
+    "owner_name": "Дмитрий",
+    "status": "blocked",
+    "valid_from": "2026-11-28 11:09:02.126037+00:00",
+    "valid_to": null,
+    "is_current": true
+  },
+  {
+    "version_id": "snapshot:app:accounts:102",
+    "account_id": 102,
+    "owner_name": "Борис",
+    "status": "active",
+    "valid_from": "2026-11-28 11:08:53.028913+00:00",
+    "valid_to": "2026-11-28 11:09:05.118600+00:00",
+    "is_current": false
+  },
+  {
+    "version_id": "cdc:app:751:26582560:1",
+    "account_id": 103,
+    "owner_name": "Виктор",
+    "status": "active",
+    "valid_from": "2026-11-28 11:09:08.104060+00:00",
+    "valid_to": null,
+    "is_current": true
+  }
+]

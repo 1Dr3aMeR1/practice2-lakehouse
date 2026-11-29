@@ -1,0 +1,28 @@
+OK: Kafka Connect доступен
+OK: Debezium RUNNING
+OK: начальный снимок: 2 строки
+OK: начальная Silver записана
+OK: CDC после UPDATE accounts SET owner_name='Дмитрий' WHERE account_id=101;
+OK: CDC после UPDATE accounts SET status='blocked' WHERE account_id=101;
+OK: CDC после DELETE FROM accounts WHERE account_id=102;
+OK: CDC после INSERT INTO accounts VALUES (103, 'Виктор', 'active');
+OK: CDC после UPDATE accounts SET owner_name=owner_name WHERE account_id=101;
+OK: worker снова доступен
+OK: worker читает новые события после перезапуска
+{
+  "result": "PASS",
+  "bronze_events": 8,
+  "scd_versions": 5,
+  "current_accounts": 2,
+  "replay_new_events": 0,
+  "checks": [
+    "snapshot",
+    "insert",
+    "update",
+    "delete",
+    "no-op update",
+    "as-of query",
+    "Kafka replay",
+    "worker restart"
+  ]
+}

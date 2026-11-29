@@ -1,0 +1,6 @@
+CONTAINER ID   IMAGE                                     COMMAND                  CREATED          STATUS                    PORTS                                                  NAMES
+18a5495f5943   ots-p2-stepan-worker                      "python consumer.py"     52 seconds ago   Up 7 seconds                                                                     ots-p2-stepan-worker-1
+27f305c97dd9   quay.io/debezium/connect:3.0.8.Final      "/docker-entrypoint.…"   52 seconds ago   Up 40 seconds (healthy)   127.0.0.1:18083->8083/tcp                              ots-p2-stepan-connect-1
+5f26efe27208   postgres:16.6                             "docker-entrypoint.s…"   52 seconds ago   Up 51 seconds (healthy)   5432/tcp                                               ots-p2-stepan-postgres-1
+b9072bf3ad41   pgsty/silo:RELEASE.2026-11-12T00-00-00Z   "/usr/bin/docker-ent…"   52 seconds ago   Up 51 seconds             127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp   ots-p2-stepan-minio-1
+7b24eee04a93   apache/kafka:3.9.1                        "/__cacert_entrypoin…"   52 seconds ago   Up 51 seconds (healthy)   9092/tcp                                               ots-p2-stepan-kafka-1
