@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" scale="2" border="16">
+  <diagram name="Страница-1" id="JmdGBfpjzAyctn1Xdpfc">
+    <mxGraphModel dx="1650" dy="1633" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="simple-title" parent="1" style="text;html=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#000000;" value="CDC и история счетов. Вариант 1" vertex="1">
+          <mxGeometry height="30" width="650" x="50" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-pg" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="PostgreSQL&#xa;таблица accounts" vertex="1">
+          <mxGeometry height="75" width="180" x="50" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-cdc" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="Debezium&#xa;(Kafka Connect)" vertex="1">
+          <mxGeometry height="75" width="180" x="340" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-kafka" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="Kafka&#xa;события accounts" vertex="1">
+          <mxGeometry height="75" width="180" x="630" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-python" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="Python&#xa;обработка CDC&#xa;SCD Type 2" vertex="1">
+          <mxGeometry height="100" width="180" x="630" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-lake" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="Iceberg + Silo (S3)&#xa;cdc_events&#xa;accounts_scd2&#xa;каталог: SQLite" vertex="1">
+          <mxGeometry height="120" width="210" x="325" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-query" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=14;" value="query.py&#xa;текущие записи&#xa;и запросы на дату" vertex="1">
+          <mxGeometry height="100" width="180" x="50" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-e1" edge="1" parent="1" source="simple-pg" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=classic;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;labelBackgroundColor=#FFFFFF;" target="simple-cdc" value="снимок / WAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-e2" edge="1" parent="1" source="simple-cdc" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=classic;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;labelBackgroundColor=#FFFFFF;" target="simple-kafka" value="CDC JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-e3" edge="1" parent="1" source="simple-kafka" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=classic;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;labelBackgroundColor=#FFFFFF;" target="simple-python" value="события">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-e4" edge="1" parent="1" source="simple-python" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=classic;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;labelBackgroundColor=#FFFFFF;" target="simple-lake" value="запись">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="simple-e5" edge="1" parent="1" source="simple-lake" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=classic;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;labelBackgroundColor=#FFFFFF;" target="simple-query" value="история">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
