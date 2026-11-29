@@ -1,0 +1,4 @@
+pyiceberg[pyarrow,sql-sqlite]==0.10.0
+pyarrow==22.0.0
+kafka-python==2.2.15
+boto3==1.40.70
